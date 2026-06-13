@@ -161,23 +161,28 @@ export function Dashboard() {
                               <span>Booked: {format(booking.bookingDate, 'MMM dd, yyyy')}</span>
                             </div>
                           </div>
-                          <div className="flex gap-2">
-                            <Badge variant="default">Confirmed</Badge>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => {
-                                if (
-                                  confirm('Are you sure you want to cancel this booking?')
-                                ) {
-                                  cancelBooking(booking.id);
-                                }
-                              }}
-                            >
-                              <XCircle className="w-4 h-4 mr-2" />
-                              Cancel Booking
-                            </Button>
-                          </div>
+                          <div className="flex gap-2 flex-wrap">
+  <Badge variant="default">Confirmed</Badge>
+
+  <Link to="/receipt">
+    <Button variant="outline" size="sm">
+      View Receipt
+    </Button>
+  </Link>
+
+  <Button
+    variant="outline"
+    size="sm"
+    onClick={() => {
+      if (confirm('Are you sure you want to cancel this booking?')) {
+        cancelBooking(booking.id);
+      }
+    }}
+  >
+    <XCircle className="w-4 h-4 mr-2" />
+    Cancel Booking
+  </Button>
+</div>
                         </div>
                       </div>
                     ))}
